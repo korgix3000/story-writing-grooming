@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story writing and grooming</title>
+<meta name="claude:search" content="Interactive illustrations for beginner Agile lessons. A release forecast tool with a velocity range, fixed scope or fixed date modes and a burn-up chart; a Waterfall versus Agile value race; an Agile team map of roles and expectations; a clickable planning onion with a product vision builder; and story splitting, Definition of Ready and story rewriting exercises. Clean white lesson look with blue accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111418;--mute:#555b63;--line:#e1e4e8;--acc:#2563eb;--acc-ink:#1d4ed8;--ok:#0f7a4a;--bad:#c0262d;--soft:#f5f6f8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700}
+h1{font-size:20px;text-transform:uppercase}h2{font-size:22px}h3{font-size:16px}
+p{margin:0}.lead{color:var(--mute);max-width:70ch;margin:6px 0 16px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:8px 14px;text-align:left}
+button:hover{border-color:var(--acc)}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{cursor:default}
+.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;text-align:center}
+.right{border-color:var(--ok)!important;box-shadow:inset 0 0 0 2px var(--ok)}.wrong{border-color:var(--bad)!important;box-shadow:inset 0 0 0 2px var(--bad)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:680px){.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.prog .bar{width:120px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;font-size:14px;color:var(--mute);background:none;white-space:nowrap}
+.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
+.tabs button.done::after{content:" ✓";color:var(--ok)}
+main section{padding-block:18px 20px}
+</style>
+<header class="pad" id="hdr">
+ <div class="hd"><h1>Agile illustrated</h1></div>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Lessons"></nav>
+</header>
+<main class="pad">
+
+<style>
+h3.sub{font-size:16px;margin:20px 0 4px}
+.fb{min-height:40px;margin-top:10px;font-size:15px}
+.q{font-size:18px;font-weight:600;line-height:1.3;margin:4px 0 12px}
+.race{width:100%;height:auto;display:block}
+.race text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.race .wf{fill:none;stroke:#64748b;stroke-width:3}
+.race .ag{fill:none;stroke:var(--acc);stroke-width:3}
+.race .cur{stroke:var(--ink);stroke-dasharray:4 4}
+.race .chg{stroke:var(--bad);stroke-width:1.5}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px;margin-top:6px}
+.ctl input[type=range]{flex:1;min-width:160px;accent-color:var(--acc)}
+.ctl label.tg{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--bad)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.readout div{border-radius:8px;padding:10px 12px;background:var(--soft);font-size:14px}
+.readout b{display:block;font-size:26px;line-height:1.1}
+.readout .w b{color:#475569}.readout .a b{color:var(--acc)}
+.leg{display:flex;gap:16px;font-size:13px;margin:4px 0}
+.leg i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tf button{text-align:center;font-weight:600}
+</style>
+<section id="foundations" role="tabpanel" hidden>
+ <h2>Why Agile? Watch value arrive</h2>
+ <p class="lead">Two teams build the same driver app over 24 weeks. Waterfall delivers everything at the end. Agile delivers the most valuable parts first, every two weeks. Drag the slider, then switch on a change in requirements.</p>
+ <div class="row2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <div><div class="leg"><span><i style="background:#64748b"></i>Waterfall</span><span><i style="background:var(--acc)"></i>Agile</span></div>
+   <svg class="race" id="race" viewBox="0 0 560 230" role="img" aria-label="Value delivered over time, Waterfall versus Agile"></svg>
+   <div class="ctl"><label for="wk">Week</label><input type="range" id="wk" min="0" max="24" value="8"><b id="wkV"></b></div>
+   <div class="ctl"><label class="tg"><input type="checkbox" id="chg">Requirements change at week 10</label></div></div>
+  <div><div class="readout"><div class="w">Waterfall: value delivered<b id="wfV"></b></div><div class="a">Agile: value delivered<b id="agV"></b></div></div>
+   <p class="fb" id="raceTxt" aria-live="polite"></p></div>
+ </div>
+ <h3 class="sub">Myth or fact?</h3>
+ <div class="card" style="max-width:760px"><div class="note" id="mN"></div><div class="q" id="mQ"></div><div class="tf" id="mB"><button type="button" data-v="0">Myth</button><button type="button" data-v="1">Fact</button></div><div class="fb" id="mFb" aria-live="polite"></div><button id="mNext" class="go" type="button" hidden>Next</button></div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.org{position:relative;border-radius:14px;background:var(--soft);padding:14px}
+.org .st{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.org .box{border:2px dashed var(--acc);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.org .box h3{font-size:13px;text-transform:uppercase;color:var(--acc-ink);margin:0 0 8px;text-align:center}
+.org .in{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.who{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;text-align:center;min-width:72px;padding:6px;border-radius:10px}
+.who:focus-visible{outline:3px solid var(--acc)}
+.who .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.who.on{background:#eef3ff}
+.exp h2{margin:2px 0 8px}
+.exp ul{margin:4px 0 10px;padding-left:20px;font-size:15px}
+.exp .no li{color:var(--mute)}
+.exp h4{margin:8px 0 0;font-size:13px;text-transform:uppercase}
+.five{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.five button{text-align:center;font-size:14px;font-weight:600}
+@media(max-width:680px){.team{grid-template-columns:1fr}}
+</style>
+<section id="roles" role="tabpanel" hidden>
+ <h2>Who's who in an Agile team</h2>
+ <p class="lead">Tap each person to see what they're expected to do, and what they're not.</p>
+ <div class="team">
+  <div class="org" id="org"></div>
+  <div class="exp" aria-live="polite"><div class="note" id="eKind"></div><h2 id="eName"></h2><p id="eSum"></p><h4 style="color:var(--ok)">Expected to</h4><ul id="eDo"></ul><h4 style="color:var(--bad)">Not expected to</h4><ul class="no" id="eDont"></ul></div>
+ </div>
+ <h3 class="sub">Who should handle it?</h3>
+ <div class="card" style="max-width:820px"><div class="note" id="hN"></div><div class="q" id="hQ"></div><div class="five" id="hB"></div><div class="fb" id="hFb" aria-live="polite"></div><button id="hNext" class="go" type="button" hidden>Next</button></div>
+</section>
+
+<style>
+.onion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.on-svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
+.on-svg circle{cursor:pointer;stroke:#fff;stroke-width:2}
+.on-svg circle:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.on-svg text{font:600 12px Inter,system-ui,sans-serif;fill:#fff;pointer-events:none}
+.lv h2{margin:2px 0 6px}
+.lvf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lvf div{border-top:1px solid var(--line);padding-top:6px;font-size:14px}
+.lvf div:last-child{grid-column:1/-1}
+.lvf b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pf label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+.pf input{font:inherit;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink)}
+.stmt{background:#eef3ff;border-left:4px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:17px;line-height:1.5}
+.stmt b{color:var(--acc-ink)}
+@media(max-width:680px){.onion,.pitch{grid-template-columns:1fr}.pf{grid-template-columns:1fr}.lvf{grid-template-columns:1fr}}
+</style>
+<section id="vision" role="tabpanel" hidden>
+ <h2>From vision to today's work</h2>
+ <p class="lead">The Agile planning onion: outer layers change slowly and look far ahead; inner layers change often. Tap a layer.</p>
+ <div class="onion">
+  <svg class="on-svg" id="onion" viewBox="0 0 360 360" role="group" aria-label="Planning onion"></svg>
+  <div class="lv" aria-live="polite"><div class="note" id="oN"></div><h2 id="oName"></h2><p id="oW"></p><div class="lvf"><div><b>Looks ahead</b><span id="oH"></span></div><div><b>Owned by</b><span id="oWho"></span></div><div><b>At Northwind</b><span id="oEx"></span></div></div></div>
+ </div>
+ <h3 class="sub">Write a product vision</h3>
+ <div class="pitch">
+  <div class="pf" id="pf"></div>
+  <div><div class="stmt" id="stmt" aria-live="polite"></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="pCopy" type="button">Copy my vision</button><button id="pClear" type="button">Write my own</button><span class="note" id="pMsg" aria-live="polite" style="align-self:center"></span></div></div>
+ </div>
+</section>
+
+<style>
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.items{display:grid;gap:5px}
+.it{display:grid;grid-template-columns:24px minmax(0,1fr) 42px 40px;gap:8px;align-items:center;font-size:14px;border-radius:8px;padding:5px 8px;border:1px solid var(--line);background:#fff}
+.it input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.it .m{font-size:11px;font-weight:700;border-radius:5px;text-align:center;padding:2px 0}
+.m.M{background:#fdecec;color:var(--bad)}.m.S{background:#fff4e5;color:#b45309}.m.C{background:#eef3ff;color:var(--acc-ink)}.m.W{background:var(--soft);color:var(--mute)}
+.it .p{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.it.fit{border-color:var(--ok);background:#f0faf4}.it.maybe{border-color:#e0b45a;background:#fffaf0}.it.out{opacity:.55}
+.sl2{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.sl2 input{accent-color:var(--acc);width:100%}
+.mode{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.mode button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fc{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:10px}
+.fc b.big{display:block;font-size:26px;color:var(--acc);line-height:1.15}
+.bu{width:100%;height:auto;display:block;margin-top:8px}
+.bu text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
+.bu .scope{stroke:var(--bad);stroke-width:2;fill:none}
+.bu .best{stroke:var(--acc);stroke-width:2.5;fill:none}
+.bu .worst{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.bu .band{fill:var(--acc);opacity:.08}
+@media(max-width:680px){.rp{grid-template-columns:1fr}.sl2{grid-template-columns:1fr 56px}.sl2 label{grid-column:1/-1}}
+</style>
+<section id="release" role="tabpanel">
+ <h2>Forecast a release</h2>
+ <p class="lead">Choose what goes in the first release of the driver app, set the team's velocity range, and see the forecast. Then try a fixed date.</p>
+ <div class="rp">
+  <div><div class="mode" role="group" aria-label="Planning mode"><button type="button" id="mScope" class="on">Fixed scope: when?</button><button type="button" id="mDate">Fixed date: what fits?</button></div>
+   <div class="items" id="items"></div>
+   <p class="note" style="margin-top:6px">M = must, S = should, C = could, W = won't this time. Sample backlog with points.</p></div>
+  <div>
+   <div class="sl2"><label for="vMin">Velocity, low</label><input type="range" id="vMin" min="10" max="40" value="20"><b id="vMinV"></b></div>
+   <div class="sl2"><label for="vMax">Velocity, high</label><input type="range" id="vMax" min="10" max="40" value="25"><b id="vMaxV"></b></div>
+   <div class="sl2" id="spRow" hidden><label for="sp">Sprints until the date</label><input type="range" id="sp" min="1" max="10" value="4"><b id="spV"></b></div>
+   <div class="ctl"><label class="tg"><input type="checkbox" id="addScope">Stakeholders add 20 points after Sprint 2</label></div>
+   <div class="fc" id="fc" aria-live="polite"></div>
+   <svg class="bu" id="bu" viewBox="0 0 440 200" role="img" aria-label="Release burn-up chart"></svg>
+  </div>
+ </div>
+</section>
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.epic{background:#fffbea;border:1px solid #f3e3a1;border-radius:10px;padding:14px;box-shadow:0 2px 0 #f3e3a1}
+.epic b{display:flex;justify-content:space-between;font-size:16px}
+.epic b span{background:#fde68a;border-radius:6px;padding:0 8px;font-size:13px}
+.epic p{font-size:14px;margin-top:6px}
+.pat{display:grid;gap:6px;margin-top:10px}
+.pat button{font-size:14px}
+.pat button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.slices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px;font-size:14px}
+.slice b{display:flex;justify-content:space-between;gap:6px}
+.slice b span{background:var(--soft);border-radius:5px;padding:0 6px;font-size:12px;white-space:nowrap;align-self:flex-start}
+.slice small{display:block;color:var(--mute);margin-top:3px}
+.slice.first{border-left-color:var(--ok)}
+.rd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.card2{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;margin-bottom:10px}
+.card2 small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.dor{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
+.dor li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;align-items:start}
+.dor li i{font-style:normal;font-weight:700;text-align:center;border-radius:5px;line-height:22px;background:var(--soft);color:var(--mute)}
+.dor li.y i{background:#e8f5ee;color:var(--ok)}.dor li.n i{background:#fdecec;color:var(--bad)}
+.ch3{display:grid;gap:6px}
+.ch3 button{font-size:14px}
+@media(max-width:680px){.split,.rd{grid-template-columns:1fr}.slices{grid-template-columns:1fr}}
+</style>
+<section id="stories" role="tabpanel" hidden>
+ <h2>Split a big story</h2>
+ <p class="lead">Big stories (epics) don't fit in a Sprint. Pick a way to split this one and see the smaller stories it gives.</p>
+ <div class="split">
+  <div><div class="epic"><b>Proof of delivery <span>20+ pts</span></b><p>As a dispatcher, I want proof that each parcel was delivered so that I can resolve customer complaints quickly.</p></div>
+   <div class="pat" id="pat" role="group" aria-label="Ways to split"></div></div>
+  <div><div class="slices" id="slices" aria-live="polite"></div><p class="note" id="slNote" style="margin-top:8px"></p></div>
+ </div>
+ <h3 class="sub">Ready for a Sprint?</h3>
+ <div class="rd">
+  <div class="card"><div class="note" id="dN"></div><div class="card2" id="dQ"></div><div class="tf" id="dB"><button type="button" data-v="1">Ready</button><button type="button" data-v="0">Not ready</button></div><div class="fb" id="dFb" aria-live="polite"></div><button id="dNext" class="go" type="button" hidden>Next item</button></div>
+  <div><p class="note" style="margin-bottom:6px">A simple Definition of Ready, used in refinement:</p><ul class="dor" id="dor"></ul></div>
+ </div>
+ <h3 class="sub">Fix the story</h3>
+ <div class="card" style="max-width:820px"><div class="note" id="fN"></div><div class="q" id="fQ"></div><div class="ch3" id="fCh"></div><div class="fb" id="fFb" aria-live="polite"></div><button id="fNext" class="go" type="button" hidden>Next</button></div>
+</section>
+</main>
+
+<style>
+footer{text-align:center;font-size:13px;color:var(--mute);padding-block:20px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+</style>
+<footer class="pad">
+ <p><b style="color:var(--ink)">Project Management Revolution</b></p>
+ <p style="margin-top:4px"><a href="https://projectmanagementrevolution.com/pmr-terms-of-use">Terms Of Service</a> | <a href="https://projectmanagementrevolution.com/pmr-privacy-policy">Privacy Policy</a></p>
+ <p style="margin-top:4px">Copyright 2026 - All Rights Reserved</p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function quiz({ items, btnBox, n, q, fb, next, label }) {
+ let i = 0, ok = 0;
+ const show = () => { $(n).textContent = `${label} ${i + 1} of ${items.length}`; $(q).textContent = items[i][0]; if (items[i][3]) $(btnBox).innerHTML = items[i][3].map((o, k) => `<button type="button" data-v="${k}">${esc(o)}</button>`).join(""); $(fb).innerHTML = ""; $(next).hidden = true; [...$(btnBox).children].forEach(b => { b.disabled = false; b.className = ""; }); };
+ $(btnBox).addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const v = +b.dataset.v, it = items[i], good = v === it[1]; if (good) ok++;
+  [...$(btnBox).children].forEach(x => { x.disabled = true; const xv = +x.dataset.v; if (xv === it[1]) x.className = "right"; else if (xv === v) x.className = "wrong"; });
+  $(fb).innerHTML = `<span class="${good ? "ok" : "no"}">${good ? "Correct." : "Not quite."}</span> ${esc(it[2])}` + (i === items.length - 1 ? ` <b>${ok} of ${items.length}.</b>` : "");
+  $(next).hidden = false; $(next).textContent = i === items.length - 1 ? "Try again" : "Next";
+ });
+ $(next).onclick = () => { if (i === items.length - 1) { i = 0; ok = 0; } else i++; show(); };
+ show();
+}
+
+// ================= 1. Agile foundations: value race
+const agVal = (w, change) => { const s = Math.floor(w / 2) * 2; return Math.round(100 * (1 - (1 - s / 24) ** 1.7)); };
+const wfVal = (w, change) => w >= 24 ? (change ? 65 : 100) : 0;
+function race() {
+ const w = +$("wk").value, ch = $("chg").checked, W = 560, l = 36, r = 12, t = 10, b = 196, X = v => l + v / 24 * (W - l - r), Y = v => b - v / 100 * (b - t);
+ let s = "";
+ [0, 50, 100].forEach(v => s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef0f3"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`);
+ [0, 6, 12, 18, 24].forEach(v => s += `<text x="${X(v)}" y="${b + 16}" text-anchor="${v === 24 ? "end" : v === 0 ? "start" : "middle"}">Week ${v}</text>`);
+ if (ch) s += `<line class="chg" x1="${X(10)}" x2="${X(10)}" y1="${t}" y2="${b}"/><text x="${X(10) + 4}" y="${t + 12}" style="fill:var(--bad)">Requirements change</text>`;
+ let ag = ""; for (let k = 0; k <= 24; k += 2) { const v = agVal(k, ch); ag += `${X(k)},${Y(k ? agVal(k - 2, ch) : 0)} ${X(k)},${Y(v)} `; }
+ s += `<polyline class="ag" points="${ag}"/>`;
+ s += `<polyline class="wf" points="${X(0)},${Y(0)} ${X(24)},${Y(0)} ${X(24)},${Y(ch ? 65 : 100)}"/>`;
+ s += `<line class="cur" x1="${X(w)}" x2="${X(w)}" y1="${t}" y2="${b}"/>`;
+ $("race").innerHTML = s;
+ $("wkV").textContent = w; $("wfV").textContent = wfVal(w, ch) + "%"; $("agV").textContent = agVal(w, ch) + "%";
+ $("raceTxt").innerHTML = w < 24
+  ? `At week ${w}, Waterfall users have nothing yet. Agile users already have ${agVal(w, ch)}% of the value, because the most valuable features came first.${ch && w >= 10 ? " When requirements changed at week 10, the Agile team simply re-ordered the backlog for the next Sprint." : ""}`
+  : ch ? `Waterfall finally delivers, but about a third was built for requirements that changed at week 10, so only ~65% is still useful. Agile adapted every Sprint.` : `Both reach 100% by week 24, but Agile users got value months earlier, and the team got feedback all along the way.`;
+}
+$("wk").oninput = race; $("chg").onchange = race;
+quiz({ label:"Statement", btnBox:"mB", n:"mN", q:"mQ", fb:"mFb", next:"mNext", items:[
+ ["Agile teams don't plan.", 0, "Agile teams plan all the time, in smaller pieces: a roadmap, a release plan, every Sprint and every day."],
+ ["Agile teams write no documentation.", 0, "They keep documentation that's useful and skip what nobody reads."],
+ ["Agile welcomes changing requirements, even late in the project.", 1, "It's one of the 12 principles. Short cycles make change cheap."],
+ ["Agile only works for software.", 0, "It's used in marketing, HR, product design, construction design and more."],
+ ["Working results are the main measure of progress in Agile.", 1, "Another principle: progress is shown by working results, not by documents or hours spent."],
+ ["Many organisations combine Waterfall and Agile in a hybrid.", 1, "Plan-driven where things are fixed, Agile where they're uncertain."]
+]});
+
+// ================= 2. Roles and expectations
+const PEOPLE = [
+ { id:"po", n:"Product Owner", c:"#2563eb", ini:"PO", k:"Scrum Team", s:"Owns the \"what\" and \"why\": maximises the value of the product.", d:["Order the Product Backlog, most valuable first","Set and share the Product Goal","Explain backlog items to the team","Be available to answer questions","Accept work and decide when to release","Say no to low-value requests"], x:["Tell Developers how to do the work","Assign tasks to people","Be a committee of several people"] },
+ { id:"sm", n:"Scrum Master", c:"#0f766e", ini:"SM", k:"Scrum Team", s:"Makes Scrum work: a servant-leader for the team and organisation.", d:["Coach the team and organisation in Scrum","Remove impediments that slow the team","Make sure events happen and stay timeboxed","Help the Product Owner with the backlog","Protect the team from outside interruptions"], x:["Act as the team's manager","Assign work or decide priorities","Report status on the team's behalf"] },
+ { id:"dev", n:"Developers", c:"#7c3aed", ini:"Dev", k:"Scrum Team", s:"Everyone who builds the product: developers, testers, designers, analysts.", d:["Plan the Sprint and own the Sprint Backlog","Decide how to do the work","Deliver an Increment that meets the Definition of Done","Meet at the Daily Scrum and adapt the plan","Hold each other accountable"], x:["Wait to be told what to do","Take requests directly from stakeholders mid-Sprint","Skip quality to hit a date"] },
+ { id:"stk", n:"Stakeholders", c:"#d97706", ini:"Stk", k:"Around the team", s:"Users, customers and anyone affected by the product.", d:["Give feedback at the Sprint Review","Bring new ideas to the Product Owner","Help the team understand real needs"], x:["Add work directly to the team mid-Sprint","Change priorities without the Product Owner"] },
+ { id:"mgmt", n:"Sponsor and management", c:"#475569", ini:"Mgr", k:"Around the team", s:"Leaders who fund and support the work.", d:["Set the vision and strategy","Remove organisational barriers","Support self-managing teams","Respect the Sprint Goal once a Sprint starts"], x:["Micromanage the team's daily work","Change Sprint scope on the fly"] }
+];
+let pOn = 0;
+function org() {
+ const btn = (p, i) => `<button type="button" class="who${i === pOn ? " on" : ""}" data-i="${i}" aria-pressed="${i === pOn}"><span class="av" style="background:${p.c}">${p.ini}</span>${esc(p.n)}</button>`;
+ $("org").innerHTML = `<div class="st">${btn(PEOPLE[4], 4)}${btn(PEOPLE[3], 3)}</div><div class="box"><h3>Scrum Team · 10 or fewer</h3><div class="in">${btn(PEOPLE[0], 0)}${btn(PEOPLE[1], 1)}${btn(PEOPLE[2], 2)}</div></div><p class="note" style="text-align:center">In Scrum the project manager's duties are shared between these three.</p>`;
+ const p = PEOPLE[pOn]; $("eKind").textContent = p.k; $("eName").textContent = p.n; $("eSum").textContent = p.s;
+ $("eDo").innerHTML = p.d.map(x => `<li>${esc(x)}</li>`).join(""); $("eDont").innerHTML = p.x.map(x => `<li>${esc(x)}</li>`).join("");
+}
+$("org").addEventListener("click", e => { const b = e.target.closest(".who"); if (b) { pOn = +b.dataset.i; org(); document.querySelector(`.who[data-i="${pOn}"]`).focus(); } });
+$("hB").innerHTML = PEOPLE.map((p, i) => `<button type="button" data-v="${i}">${esc(p.n)}</button>`).join("");
+quiz({ label:"Situation", btnBox:"hB", n:"hN", q:"hQ", fb:"hFb", next:"hNext", items:[
+ ["A depot manager wants a new report added to the app. Who decides where it goes in the backlog?", 0, "Ordering the Product Backlog is the Product Owner's call."],
+ ["The team has been blocked for days waiting on another department.", 1, "Removing impediments is a Scrum Master job."],
+ ["How should the offline map feature be built technically?", 2, "The Developers decide how to do the work."],
+ ["Who gives feedback on the new app screens at the Sprint Review?", 3, "Stakeholders inspect the Increment and give feedback."],
+ ["The company needs a 3-year digital strategy for deliveries.", 4, "Vision and strategy come from leadership and the sponsor."],
+ ["Who makes sure the Daily Scrum stays within 15 minutes?", 1, "The Scrum Master makes sure events happen and stay timeboxed, though the Developers run the Daily Scrum."]
+]});
+
+// ================= 3. Enterprise visioning: planning onion
+const ON = [
+ { n:"Vision", h:"3–5+ years", who:"Executives", w:"Where the company wants to be. It rarely changes.", ex:"Be the most reliable same-day delivery company in the region.", c:"#1e3a8a" },
+ { n:"Strategy", h:"1–3 years", who:"Leadership", w:"The big choices about how to reach the vision.", ex:"Digitise the last mile of every delivery.", c:"#1d4ed8" },
+ { n:"Portfolio", h:"6–18 months", who:"Portfolio management", w:"Which initiatives and products to invest in, and in what order.", ex:"Fund the route-planning app ahead of the warehouse robots.", c:"#2563eb" },
+ { n:"Product", h:"3–12 months", who:"Product management and Product Owner", w:"The product vision and an outcome-based roadmap.", ex:"Every driver always knows the best route, even without signal.", c:"#3b82f6" },
+ { n:"Release", h:"1–3 months", who:"Product Owner with the team", w:"What will be delivered to users next, forecast from velocity.", ex:"Pilot depot live with offline routes by end of Q1.", c:"#60a5fa" },
+ { n:"Iteration", h:"1–4 weeks", who:"Scrum Team", w:"The Sprint Goal and the work to reach it.", ex:"Drivers can log in and see today's route offline.", c:"#0ea5e9" },
+ { n:"Daily", h:"Today", who:"Developers", w:"The plan for today, adjusted at the Daily Scrum.", ex:"Finish offline caching and pair on the login bug.", c:"#0369a1" }
+];
+let oI = 3;
+function onion() {
+ const cx = 180, cy = 180, R0 = 172, step = 24;
+ let s = "";
+ ON.forEach((o, i) => { const r = R0 - i * step; s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.c}" tabindex="0" role="button" aria-label="${o.n}" data-i="${i}" style="${i === oI ? "stroke:#fbbf24;stroke-width:4" : ""}"/>`; });
+ ON.forEach((o, i) => { const r = R0 - i * step; s += `<text x="${cx}" y="${cy - r + (i === ON.length - 1 ? r + 4 : 16)}" text-anchor="middle">${o.n}</text>`; });
+ $("onion").innerHTML = s;
+ const o = ON[oI]; $("oN").textContent = `Layer ${oI + 1} of ${ON.length}, from the outside in`; $("oName").textContent = o.n; $("oW").textContent = o.w; $("oH").textContent = o.h; $("oWho").textContent = o.who; $("oEx").textContent = o.ex;
+}
+$("onion").addEventListener("click", e => { const c = e.target.closest("circle"); if (c) { oI = +c.dataset.i; onion(); } });
+$("onion").addEventListener("keydown", e => { const c = e.target.closest("circle"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); oI = +c.dataset.i; onion(); document.querySelector(`#onion circle[data-i="${oI}"]`).focus(); } });
+// product vision builder
+const PF = [["cust","For","delivery drivers"],["need","who","lose time on badly planned routes"],["prod","the","Northwind Driver App"],["cat","is a","mobile route planner"],["ben","that","gives the best route, even with no signal"],["alt","Unlike","paper route sheets"],["diff","our product","updates live as deliveries change"]];
+$("pf").innerHTML = PF.map(f => `<label for="pv-${f[0]}">${esc(f[1])}…<input id="pv-${f[0]}" value="${esc(f[2])}" autocomplete="off"></label>`).join("");
+const pv = id => $("pv-" + id).value.trim() || "…";
+function stmt() { $("stmt").innerHTML = `For <b>${esc(pv("cust"))}</b> who <b>${esc(pv("need"))}</b>, the <b>${esc(pv("prod"))}</b> is a <b>${esc(pv("cat"))}</b> that <b>${esc(pv("ben"))}</b>. Unlike <b>${esc(pv("alt"))}</b>, our product <b>${esc(pv("diff"))}</b>.`; }
+$("pf").addEventListener("input", stmt);
+$("pClear").onclick = () => { PF.forEach(f => $("pv-" + f[0]).value = ""); stmt(); $("pv-cust").focus(); $("pMsg").textContent = ""; };
+$("pCopy").onclick = async () => { try { await navigator.clipboard.writeText($("stmt").textContent); $("pMsg").textContent = "Copied."; } catch (_) { $("pMsg").textContent = "Your browser blocked copying."; } };
+
+// ================= 4. Release planning
+const IT = [["Driver login","M",5],["Today's route on a map","M",8],["Offline maps","M",8],["Mark delivery complete","M",3],["Sync with dispatch","M",13],["Photo proof of delivery","S",13],["Failed-delivery reasons","S",5],["Dark mode","C",3],["Driver chat","C",13],["Payroll integration","W",20]];
+const inc = IT.map(x => x[1] === "M" || x[1] === "S");
+let mode = "scope";
+function rel() {
+ let vmin = +$("vMin").value, vmax = +$("vMax").value; if (vmin > vmax) { [vmin, vmax] = [vmax, vmin]; }
+ $("vMinV").textContent = $("vMin").value; $("vMaxV").textContent = $("vMax").value;
+ const add = $("addScope").checked ? 20 : 0, sp = +$("sp").value; $("spV").textContent = sp;
+ const sel = IT.map((x, i) => inc[i] ? i : -1).filter(i => i >= 0);
+ const tot = sel.reduce((s, i) => s + IT[i][2], 0) + add;
+ let html = "";
+ // which items fit (fixed date mode)
+ let cls = IT.map(() => "");
+ if (mode === "date") {
+  const capLow = vmin * sp, capHigh = vmax * sp; let run = add;
+  IT.forEach((x, i) => { if (!inc[i]) { cls[i] = "out"; return; } run += x[2]; cls[i] = run <= capLow ? "fit" : run <= capHigh ? "maybe" : "out"; });
+  const fit = sel.filter(i => cls[i] === "fit").length, may = sel.filter(i => cls[i] === "maybe").length;
+  html = `<b class="big">${fit} sure, ${may} possible</b>In ${sp} Sprints the team can finish ${capLow}–${capHigh} points. Green items will fit, amber items might, faded items won't.${add ? " The 20 added points push lower-priority items out." : ""}`;
+ } else {
+  const sMin = Math.ceil(tot / vmax), sMax = Math.ceil(tot / vmin);
+  html = `<b class="big">${sMin === sMax ? sMin : sMin + "–" + sMax} Sprints</b>${tot} points ÷ ${vmin}–${vmax} points per Sprint. With 2-week Sprints that's <b>${sMin * 2}${sMin === sMax ? "" : "–" + sMax * 2} weeks</b>. Tell stakeholders a range, not a single date.${add ? " Adding 20 points moved the forecast: something had to give." : ""}`;
+ }
+ $("items").innerHTML = IT.map((x, i) => `<label class="it ${cls[i]}"><input type="checkbox" data-i="${i}" ${inc[i] ? "checked" : ""} aria-label="Include ${esc(x[0])}"><span>${esc(x[0])}</span><span class="m ${x[1]}">${x[1]}</span><span class="p">${x[2]}</span></label>`).join("");
+ $("fc").innerHTML = html;
+ // burn-up chart
+ const S = 10, W = 440, l = 34, r = 10, t = 10, b = 170, maxY = Math.max(tot, 160), X = k => l + k / S * (W - l - r), Y = v => b - Math.min(v, maxY) / maxY * (b - t);
+ const base = tot - add, scope = k => base + (add && k >= 2 ? add : 0);
+ let s = `<line x1="${l}" x2="${W - r}" y1="${b}" y2="${b}" stroke="#e1e4e8"/>`;
+ [0, Math.round(maxY / 2), maxY].forEach(v => s += `<text x="${l - 4}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`);
+ [0, 5, 10].forEach(k => s += `<text x="${X(k)}" y="${b + 15}" text-anchor="${k === 10 ? "end" : k ? "middle" : "start"}">Sprint ${k}</text>`);
+ s += `<polygon class="band" points="${[...Array(S + 1).keys()].map(k => `${X(k)},${Y(k * vmax)}`).join(" ")} ${[...Array(S + 1).keys()].reverse().map(k => `${X(k)},${Y(k * vmin)}`).join(" ")}"/>`;
+ s += `<polyline class="best" points="${[...Array(S + 1).keys()].map(k => `${X(k)},${Y(k * vmax)}`).join(" ")}"/><polyline class="worst" points="${[...Array(S + 1).keys()].map(k => `${X(k)},${Y(k * vmin)}`).join(" ")}"/>`;
+ s += `<polyline class="scope" points="${[...Array(S + 1).keys()].map(k => `${X(k)},${Y(scope(k))}`).join(" ")}"/><text x="${W - r}" y="${Y(scope(S)) - 5}" text-anchor="end" style="fill:var(--bad)">Scope</text>`;
+ if (mode === "date") s += `<line x1="${X(sp)}" x2="${X(sp)}" y1="${t}" y2="${b}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${X(sp) + 4}" y="${t + 10}" style="fill:var(--ink)">Release date</text>`;
+ s += `<text x="${l + 6}" y="${t + 10}">Done: best and worst velocity</text>`;
+ $("bu").innerHTML = s;
+}
+$("items").addEventListener("change", e => { const c = e.target.closest("input[data-i]"); if (c) { inc[+c.dataset.i] = c.checked; rel(); } });
+["vMin","vMax","sp"].forEach(id => $(id).oninput = rel); $("addScope").onchange = rel;
+$("mScope").onclick = () => { mode = "scope"; $("mScope").className = "on"; $("mDate").className = ""; $("spRow").hidden = true; rel(); };
+$("mDate").onclick = () => { mode = "date"; $("mDate").className = "on"; $("mScope").className = ""; $("spRow").hidden = false; rel(); };
+
+// ================= tabs, with #foundations, #roles, #vision, #release links for embedding one lesson
+// ================= 5. Story writing and grooming
+const SPL = [
+ { n:"By workflow step", s:[["Take a photo at the door",3],["Upload the photo",5],["Show the photo to dispatch",3],["Search past proofs",5]], note:"Follow the steps a user goes through. The first slice alone already gives drivers something to use." },
+ { n:"By happy and unhappy paths", s:[["Photo when the customer is home",5],["No signal: save now, upload later",5],["Customer refuses parcel: record why",3],["Camera fails: take a signature instead",3]], note:"Build the main path first, then each exception as its own story." },
+ { n:"By data or variation", s:[["Photo only",5],["Add customer signature",5],["Add GPS location stamp",3],["Add delivery notes",2]], note:"Start with the simplest version, then add more kinds of data story by story." },
+ { n:"By business rules", s:[["Basic proof, no checks",5],["Reject blurry photos",5],["Photo must be within 50 m of the address",3],["Delete proofs after 90 days",3]], note:"Ship the simple version first, then add each rule separately." }
+];
+let splOn = -1; const splTried = new Set();
+$("pat").innerHTML = SPL.map((p, i) => `<button type="button" data-i="${i}">${esc(p.n)}</button>`).join("");
+function split() {
+ [...$("pat").children].forEach((b, i) => { b.className = i === splOn ? "on" : ""; b.setAttribute("aria-pressed", i === splOn); });
+ if (splOn < 0) { $("slices").innerHTML = `<div class="slice" style="grid-column:1/-1;border-left-color:var(--line)">Choose a splitting pattern on the left.</div>`; $("slNote").textContent = ""; return; }
+ const p = SPL[splOn], tot = p.s.reduce((a, x) => a + x[1], 0);
+ $("slices").innerHTML = p.s.map((x, i) => `<div class="slice${i === 0 ? " first" : ""}"><b>${esc(x[0])}<span>${x[1]} pts</span></b><small>${i === 0 ? "Could ship this Sprint" : "Next in the backlog"}</small></div>`).join("");
+ $("slNote").textContent = `${p.note} ${p.s.length} stories, ${tot} points in total, each small enough for one Sprint.${splTried.size >= 2 ? " There's rarely one right split: pick the one that delivers value soonest." : ""}`;
+}
+$("pat").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { splOn = +b.dataset.i; splTried.add(splOn); split(); } });
+const DOR = ["Clear user and benefit", "Acceptance criteria written", "Estimated by the team", "Small enough for one Sprint", "No blocking dependencies"];
+const RD = [
+ { t:"As a driver, I want to log in with my staff ID so that only I can see my route.", m:"Acceptance: a wrong ID shows an error; 3 failed tries lock the app for 5 minutes. Estimate: 3 points.", c:[1,1,1,1,1], a:1, w:"Everything is in place. The team can pull this into a Sprint." },
+ { t:"Driver chat.", m:"No acceptance criteria. Not estimated yet.", c:[0,0,0,0,1], a:0, w:"There's no user, no benefit and no way to know when it's done. Refine it with the Product Owner first." },
+ { t:"As a dispatcher, I want a live ETA for every van so that I can answer customer calls straight away.", m:"Acceptance criteria written. Estimate: 13 points. Waiting for the vendor to open the dispatch system's interface.", c:[1,1,1,0,0], a:0, w:"Well written, but too big and blocked by the vendor. Split it, and sort out the dependency before the Sprint." },
+ { t:"As a depot manager, I want a 6 pm report of failed deliveries so that I can follow them up the same day.", m:"Acceptance: lists address, driver and reason. Estimate: 5 points.", c:[1,1,1,1,1], a:1, w:"Clear, testable, sized and independent: ready." }
+];
+let dI = 0, dOk = 0;
+function dorList(c, show) { $("dor").innerHTML = DOR.map((d, i) => `<li class="${show ? (c[i] ? "y" : "n") : ""}"><i>${show ? (c[i] ? "✓" : "✗") : "?"}</i><span>${d}</span></li>`).join(""); }
+function dShow() { const r = RD[dI]; $("dN").textContent = `Backlog item ${dI + 1} of ${RD.length}`; $("dQ").innerHTML = `${esc(r.t)}<small>${esc(r.m)}</small>`; $("dFb").innerHTML = ""; $("dNext").hidden = true; [...$("dB").children].forEach(b => { b.disabled = false; b.className = ""; }); dorList(r.c, false); }
+$("dB").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b || b.disabled) return;
+ const v = +b.dataset.v, r = RD[dI], ok = v === r.a; if (ok) dOk++;
+ [...$("dB").children].forEach(x => { x.disabled = true; const xv = +x.dataset.v; if (xv === r.a) x.className = "right"; else if (xv === v) x.className = "wrong"; });
+ dorList(r.c, true);
+ $("dFb").innerHTML = `<span class="${ok ? "ok" : "no"}">${ok ? "Correct." : "Not quite."}</span> ${esc(r.w)}` + (dI === RD.length - 1 ? ` <b>${dOk} of ${RD.length}.</b>` : "");
+ $("dNext").hidden = false; $("dNext").textContent = dI === RD.length - 1 ? "Try again" : "Next item";
+});
+$("dNext").onclick = () => { if (dI === RD.length - 1) { dI = 0; dOk = 0; } else dI++; dShow(); };
+const FX = [
+ ["This backlog item says: \"Improve performance.\" Which rewrite is best?", ["Make the app faster.","As a driver, I want today's route to load in under 3 seconds so that I can start my round without waiting.","Optimise the database indexes."], 1, "It names the user, the need, the benefit and a measurable target. The others are vague or purely technical."],
+ ["\"As a user, I want a button.\" Which rewrite is best?", ["As a driver, I want a Delivered button on each stop so that dispatch sees my progress live.","As a user, I want a big blue button.","Add a button to the stop screen."], 0, "A specific user, what the button does, and why it matters."],
+ ["Which acceptance criterion is best for \"offline maps\"?", ["Maps should work well.","Given I've opened today's route, when I lose signal, then the map and all stops still show.","Use local storage for caching."], 1, "Given / When / Then makes it testable. \"Work well\" can't be tested, and the third is a design choice, not a criterion."],
+ ["\"As a driver, I want the whole app.\" What should the team do in refinement?", ["Estimate it at 100 points and start","Split it into smaller stories that each deliver value","Put it in the next Sprint and see"], 1, "It's an epic. Split it, using a pattern like workflow steps, until each story fits in a Sprint."]
+];
+quiz({ label:"Story", btnBox:"fCh", n:"fN", q:"fQ", fb:"fFb", next:"fNext", items: FX.map(f => [f[0], f[2], f[3], f[1]]) });
+
+// ================= tabs
+const TABS = [["release","Release planning"],["foundations","Agile foundations"],["roles","Roles and expectations"],["vision","Enterprise visioning"],["stories","Story writing and grooming"]];
+$("tabs").innerHTML = TABS.map(([id, t]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="${id}">${t}</button>`).join("");
+function tab(id) { TABS.forEach(([t]) => { const on = t === id; $(t).hidden = !on; $("tab-" + t).classList.toggle("on", on); $("tab-" + t).setAttribute("aria-selected", on); }); }
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab(b.id.slice(4)); try { history.replaceState(null, "", "#" + b.id.slice(4)); } catch (_) {} } });
+function fromHash() { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) { tab(h); return true; } tab("stories"); return false; }
+window.addEventListener("hashchange", fromHash);
+
+race(); org(); onion(); stmt(); rel(); split(); dShow();
+let framed = false; try { framed = window.self !== window.top; } catch (_) { framed = true; }
+fromHash();
+if (framed) {
+ document.querySelector("footer").hidden = true; $("hdr").style.position = "static";
+ $("hdr").hidden = true;   // embedded in a lesson: show only that lesson's part (release planning unless the link names another)
+ let last = 0; const send = () => { const h = document.documentElement.scrollHeight; if (Math.abs(h - last) > 2) { last = h; parent.postMessage({ type: "pmr-lesson-height", height: h }, "*"); } };
+ const ro = new ResizeObserver(send); ro.observe(document.body); send();
+}
+}
+</script>
+</body>
+</html>
